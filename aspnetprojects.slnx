@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="03-Routing/03-Routing.csproj" Id="fcc54040-7147-4274-bf84-de7e3100816f" />
+  <Project Path="04-Controllers/04-Controllers.csproj" Id="d5d7936b-5b1f-4870-a046-9f250ac720d6" />
   <Project Path="firstaspnetcoreapp/firstaspnetcoreapp.csproj" />
   <Project Path="Middleware/Middleware.csproj" Id="acdd9408-a6d2-46d0-9bea-d098c8eb6c87" />
 </Solution>
