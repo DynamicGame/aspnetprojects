@@ -5,7 +5,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace _04_Controllers.Controllers
 {
-    public class BankController : Controller
+    public class BankController : Controller 
     {
         private readonly BankDetails bankDeatils = new BankDetails()
         {
@@ -16,7 +16,7 @@ namespace _04_Controllers.Controllers
         [Route("/account-details")]
         public IActionResult GetBankDetails()
         {
-            
+             
             return Json(bankDeatils);
         }
 
