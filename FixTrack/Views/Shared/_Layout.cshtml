@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · FixTrack</title>
+    <link rel="stylesheet" href="~/css/styles.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <nav class="main-navigation" aria-label="Main navigation">
+            <a href="/" class="company-brand"><img class="company-logo" src="~/images/company-logo.svg" alt="" />FixTrack</a>
+            <div class="menu-links"><a href="/repairs" class="nav-link">Repairs</a><a href="/add-repair-job" class="btn btn-primary">New repair <span aria-hidden="true">+</span></a></div>
+        </nav>
+    </header>
+    <main id="main-content" class="site-content">@RenderBody()</main>
+    <footer class="site-footer">FixTrack <span>Every repair, one place.</span></footer>
+</body>
+</html>
+

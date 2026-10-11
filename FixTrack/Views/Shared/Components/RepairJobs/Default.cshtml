@@ -1,0 +1,30 @@
+@model IEnumerable<RepairJob>
+@if (!Model.Any())
+{
+    <div class="empty-state"><span class="empty-symbol" aria-hidden="true">⌕</span><h2>No repairs found</h2><p class="muted">Try a different search or status, or add your first repair.</p><a href="/repairs" class="btn btn-secondary">Show all repairs</a></div>
+}
+else
+{
+    <div class="table-container">
+        <table class="repair-table">
+            <caption class="sr-only">Repair jobs and links to their details</caption>
+            <thead><tr><th scope="col">Job</th><th scope="col">Customer</th><th scope="col">Device / problem</th><th scope="col">Status</th><th scope="col">Estimate</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+            <tbody>
+                @foreach (var job in Model)
+                {
+                    var label = job.Status switch { JobStatus.InProgress => "In progress", JobStatus.ReadyForCollection => "Ready for collection", _ => job.Status.ToString() };
+                    <tr>
+                        <td data-label="Job"><span class="job-id">#@job.Id.ToString("D4")</span></td>
+                        <td data-label="Customer">@job.CustomerName</td>
+                        <td data-label="Device / problem"><div class="device-name">@job.DeviceName</div><div class="cell-note">@job.ProblemDescription</div></td>
+                        <td data-label="Status"><span class="status-badge status-@job.Status.ToString().ToLowerInvariant()">@label</span></td>
+                        <td data-label="Estimate" class="estimate">@job.EstimatedCost.ToString("C")</td>
+                        <td class="row-action"><a href="/job-details/@job.Id" class="details-link" aria-label="View repair @job.Id for @job.CustomerName">View details <span aria-hidden="true">→</span></a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+

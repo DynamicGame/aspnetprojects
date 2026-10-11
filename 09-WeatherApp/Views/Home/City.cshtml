@@ -1,0 +1,12 @@
+﻿@model CityWeather
+
+<div class="flex-container">
+    <div class="flex-item">
+        <h3>@Model.CityName</h3>
+        <p>@Model.DateAndTime?.ToString("D")</p>
+    </div>
+    <div>
+        <h3>@Model.TemperatureFahrenheit °F</h3>
+    </div>
+    <a href="/">Back to Weather Home Page</a>
+</div>

@@ -1,0 +1,13 @@
+﻿.flex-container {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+.flex-item{
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+    background-color: orange;
+    padding: 1rem;
+    border-radius: 10px;
+}

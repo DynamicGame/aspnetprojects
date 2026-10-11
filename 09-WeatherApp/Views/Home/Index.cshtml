@@ -1,0 +1,22 @@
+﻿@model List<CityWeather>
+
+<div class="flex-container">
+    @foreach (var city in Model)
+    {
+        <div class="flex-item">
+            <div>
+                <h2>@city.CityName</h2>
+                <p>@city.DateAndTime?.ToString("HH:mm")</p>
+                <a href="/weather/@city.CityUniqueCode ">Details</a>
+            </div>
+            <div>
+                <h2>@city.TemperatureFahrenheit</h2>
+            </div>
+            
+        </div>
+    }
+
+    @section Footer {
+        <p>Weather App Footer</p>
+    }
+</div>

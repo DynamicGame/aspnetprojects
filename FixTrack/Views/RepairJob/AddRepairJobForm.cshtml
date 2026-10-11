@@ -1,0 +1,24 @@
+@model CreateRepairRequest
+@{
+    ViewData["Title"] = "New repair";
+}
+<a href="/repairs" class="back-link">← Back to repairs</a>
+<div class="page-heading">
+    <div><p class="eyebrow">NEW REPAIR</p><h1>Book in a device</h1><p class="muted">Add the customer and device details to start tracking a repair.</p></div>
+</div>
+<div class="form-layout">
+    <form asp-action="AddRepairJob" asp-controller="RepairJob" method="post" class="panel repair-form">
+        <partial name="_RepairJobFields" model="Model" />
+        <div class="form-actions"><a href="/repairs" class="btn btn-secondary">Cancel</a><button type="submit" class="btn btn-primary">Create repair</button></div>
+    </form>
+    <aside class="form-aside">
+        <span class="aside-icon" aria-hidden="true">+</span>
+        <h2>A clear start for every repair</h2>
+        <p>Record enough detail so you can recognise the device and understand the customer's problem.</p>
+        <div class="aside-note"><strong>What happens next?</strong><p>Your repair starts with a <span class="status-badge status-new">New</span> status. The job number and creation date are generated automatically.</p></div>
+        <p class="section-note">All fields are required.</p>
+    </aside>
+</div>
+
+
+

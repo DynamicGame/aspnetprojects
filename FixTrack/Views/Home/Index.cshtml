@@ -1,0 +1,44 @@
+@model List<RepairJob>
+@{
+    ViewData["Title"] = "Repairs";
+    var selectedStatus = (string?)ViewBag.SelectedStatus ?? "allStatuses";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">REPAIR WORKSPACE</p>
+        <h1>Repair jobs</h1>
+        <p class="muted">Keep every customer, device, and repair on track.</p>
+    </div>
+    <span class="count-label">@Model.Count @(Model.Count == 1 ? "job shown" : "jobs shown")</span>
+</div>
+
+<section class="summary-grid" aria-label="Shop overview">
+    <div class="panel summary-card"><p>Total jobs</p><strong>@ViewBag.TotalJobs</strong><span>All recorded repairs</span></div>
+    <div class="panel summary-card"><p>Active repairs</p><strong>@ViewBag.ActiveRepairs</strong><span>New or in progress</span></div>
+    <div class="panel summary-card"><p>Ready for collection</p><strong>@ViewBag.ReadyForCollection</strong><span>Waiting for pickup</span></div>
+</section>
+
+<section class="panel" aria-labelledby="repair-list-heading">
+    <div class="panel-heading"><h2 id="repair-list-heading">Repair list</h2><p class="muted">Search and filter to find a job.</p></div>
+    <form action="/repairs" method="get" class="filter-bar">
+        <div class="search-form">
+            <label for="searchTerm">Search repairs</label>
+            <input id="searchTerm" type="search" name="searchTerm" value="@ViewBag.SearchTerm" placeholder="Customer, device, or problem" />
+        </div>
+        <div class="status-form">
+            <label for="status">Repair status</label>
+            <select id="status" name="status">
+                <option value="allStatuses" selected="@(selectedStatus == "allStatuses")">All statuses</option>
+                @foreach (var status in Enum.GetValues<JobStatus>())
+                {
+                    var label = status switch { JobStatus.InProgress => "In progress", JobStatus.ReadyForCollection => "Ready for collection", _ => status.ToString() };
+                    <option value="@status" selected="@(selectedStatus == status.ToString())">@label</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Apply filters</button>
+        <a href="/repairs" class="reset-link">Reset</a>
+    </form>
+    @await Component.InvokeAsync("RepairJobs", new { repairJobs = Model })
+</section>
+

@@ -1,0 +1,44 @@
+@model CreateRepairRequest
+<div asp-validation-summary="All" class="validation-summary" role="alert"></div>
+<fieldset>
+    <legend>Customer details</legend>
+    <p class="section-note">Who are we repairing the device for?</p>
+    <div class="form-grid">
+        <div class="form-field">
+            <label asp-for="CustomerName">Customer name</label>
+            <input asp-for="CustomerName" autocomplete="off" placeholder="e.g. Sarah Wilson" required />
+            <span asp-validation-for="CustomerName" class="field-error"></span>
+        </div>
+        <div class="form-field">
+            <label asp-for="CustomerEmail">Email address</label>
+            <input asp-for="CustomerEmail" type="email" autocomplete="off" placeholder="e.g. sarah@example.com" required />
+            <span asp-validation-for="CustomerEmail" class="field-error"></span>
+        </div>
+    </div>
+</fieldset>
+<fieldset>
+    <legend>Device &amp; problem</legend>
+    <p class="section-note">Describe the device and what needs attention.</p>
+    <div class="form-field">
+        <label asp-for="DeviceName">Device name</label>
+        <input asp-for="DeviceName" placeholder="e.g. Dell Inspiron 15" required />
+        <span asp-validation-for="DeviceName" class="field-error"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="ProblemDescription">Problem description</label>
+        <textarea asp-for="ProblemDescription" rows="5" placeholder="Describe the problem and any useful details…" required></textarea>
+        <span asp-validation-for="ProblemDescription" class="field-error"></span>
+    </div>
+</fieldset>
+<fieldset>
+    <legend>Repair estimate</legend>
+    <div class="form-field cost-field">
+        <label asp-for="EstimatedCost">Estimated cost</label>
+        <input asp-for="EstimatedCost" type="number" min="0" step="0.01" inputmode="decimal" aria-describedby="cost-hint"  />
+        <small id="cost-hint">Enter zero if the repair has no estimated charge.</small>
+        <span asp-validation-for="EstimatedCost" class="field-error"></span>
+    </div>
+</fieldset>
+
+
+

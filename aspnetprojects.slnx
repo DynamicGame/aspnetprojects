@@ -1,7 +1,13 @@
 <Solution>
+  <Project Path="02-ModelBinding/02-ModelBinding.csproj" Id="9cce0cbe-62b5-403d-80e8-bfe2a390793e" />
   <Project Path="03-Routing/03-Routing.csproj" Id="fcc54040-7147-4274-bf84-de7e3100816f" />
   <Project Path="04-Controllers/04-Controllers.csproj" Id="d5d7936b-5b1f-4870-a046-9f250ac720d6" />
+  <Project Path="05-E-Commerce/05-E-Commerce.csproj" Id="dd0f96c5-3e87-477c-ba9c-6730fec26713" />
+  <Project Path="09-WeatherApp/09-WeatherApp.csproj" Id="3bff40c1-1e68-4e76-a56e-7216f5841f9c" />
   <Project Path="firstaspnetcoreapp/firstaspnetcoreapp.csproj" />
+  <Project Path="FixTrack/FixTrack.csproj" Id="44830752-c3dd-4bfd-b48d-bc764a5453b3" />
   <Project Path="Middleware/Middleware.csproj" Id="acdd9408-a6d2-46d0-9bea-d098c8eb6c87" />
+  <Project Path="MyWebSite/MyWebSite.csproj" Id="4d715c50-94b9-4faf-91c2-25d11260bdf0" />
+  <Project Path="Portfolio/Portfolio.csproj" Id="fcc477e0-3218-4741-8005-a33cc324fa5c" />
   <Project Path="PracticeProject/PracticeProject.csproj" Id="ef48551b-ef3e-43b5-91c9-5cd2707c1740" />
 </Solution>

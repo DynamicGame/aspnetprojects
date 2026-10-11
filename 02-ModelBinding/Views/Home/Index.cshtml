@@ -1,0 +1,15 @@
+﻿@model Book
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"]</title>
+</head>
+<body>
+@{
+        var book = ViewData["book"] as Book;
+        <h1>@book?.Id</h1>
+        <h2>Model.Id: @Model.Id</h2>
+}
+  
+</body>
+</html>

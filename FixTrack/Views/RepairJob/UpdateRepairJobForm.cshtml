@@ -1,0 +1,33 @@
+@model EditRepairRequest
+@{
+    var repairId = (int)ViewData["RepairId"]!;
+    ViewData["Title"] = $"Edit repair #{repairId:D4}";
+}
+<a href="/job-details/@repairId" class="back-link">← Back to repair details</a>
+<div class="page-heading">
+    <div><p class="eyebrow">EDIT REPAIR</p><h1>Update repair #@repairId.ToString("D4")</h1><p class="muted">Keep the customer details, estimate, and repair status up to date.</p></div>
+</div>
+<div class="form-layout">
+    <form asp-action="UpdateRepairJob" asp-controller="RepairJob" asp-route-id="@repairId" method="post" class="panel repair-form">
+        <partial name="_RepairJobFields" model="Model" />
+        <fieldset>
+            <legend>Repair status</legend>
+            <div class="form-field">
+                <label asp-for="Status">Current stage</label>
+                <select asp-for="Status" asp-items="Html.GetEnumSelectList<JobStatus>()"></select>
+                <span asp-validation-for="Status" class="field-error"></span>
+            </div>
+        </fieldset>
+        <div class="form-actions"><a href="/job-details/@repairId" class="btn btn-secondary">Cancel</a><button type="submit" class="btn btn-primary">Save changes</button></div>
+    </form>
+    <aside class="form-aside">
+        <span class="aside-icon" aria-hidden="true">↗</span>
+        <h2>Keep the job moving</h2>
+        <p>Update the repair as work progresses so its details stay accurate.</p>
+        <div class="aside-note"><strong>Repair stages</strong><ol class="repair-stages"><li>New</li><li>In progress</li><li>Ready for collection</li><li>Collected</li></ol><p>Choose Cancelled if the repair is no longer going ahead.</p></div>
+        <p class="section-note">Saving keeps the original job number and creation date.</p>
+    </aside>
+</div>
+
+
+

@@ -26,7 +26,7 @@ namespace _04_Controllers.Controllers
             return File("/Invoice.pdf", "application/pdf");
         }
 
-        [Route("/get-current-balance/{accountNumber}")]
+        [Route("/get-current-balance/{accountNumber:min(2)}")]
         
         public IActionResult GetCurrentBalance(int? accountNumber)
         {
@@ -34,6 +34,7 @@ namespace _04_Controllers.Controllers
             {
                 if (accountNumber == 1001)
                 {
+                    return RedirectToAction("Home", "Home");
                     return Content($"{bankDeatils.CurrentBalance}", "text/plain");
                 }
                 return BadRequest("Account Number should be 1001");

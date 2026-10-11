@@ -1,0 +1,31 @@
+@model RepairJob
+@{
+    ViewData["Title"] = $"Repair #{Model.Id:D4}";
+    var label = Model.Status switch { JobStatus.InProgress => "In progress", JobStatus.ReadyForCollection => "Ready for collection", _ => Model.Status.ToString() };
+}
+<a href="/repairs" class="back-link">← Back to repairs</a>
+<div class="page-heading">
+    <div><p class="eyebrow">REPAIR DETAILS</p><h1>Repair #@Model.Id.ToString("D4")</h1><p class="muted">@Model.DeviceName · @Model.CustomerName</p></div>
+    <div class="heading-actions"><span class="status-badge status-@Model.Status.ToString().ToLowerInvariant()">@label</span><a href="/update-customer-info/@Model.Id" class="btn btn-primary">Edit repair</a>
+        @if(Model.Status == JobStatus.Collected || Model.Status == JobStatus.ReadyForCollection)
+        {
+            <a href="/download-receipt/@Model.Id" class="btn btn-secondary">Download receipt</a>
+        }
+    </div>
+</div>
+<div class="details-grid">
+    <section class="panel detail-panel">
+        <h2>Device &amp; repair</h2>
+        <dl class="detail-list">
+            <div><dt>Device</dt><dd>@Model.DeviceName</dd></div>
+            <div><dt>Problem description</dt><dd class="problem-text">@Model.ProblemDescription</dd></div>
+            <div><dt>Created</dt><dd>@Model.CreatedAt.ToString("dd MMM yyyy, HH:mm")</dd></div>
+        </dl>
+    </section>
+    <div class="detail-sidebar">
+        <section class="panel detail-panel"><h2>Customer</h2><dl class="detail-list"><div><dt>Name</dt><dd>@Model.CustomerName</dd></div><div><dt>Email</dt><dd>@(string.IsNullOrWhiteSpace(Model.CustomerEmail) ? "Not provided" : Model.CustomerEmail)</dd></div></dl></section>
+        <section class="estimate-panel"><p>Estimated repair cost</p><strong>@Model.EstimatedCost.ToString("C")</strong><span>Current estimate for this job.</span></section>
+    </div>
+</div>
+
+
