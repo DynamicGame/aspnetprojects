@@ -5,7 +5,6 @@ using MyWebSite.Services.EmailServices;
 using IEmailSender = MyWebSite.Services.EmailServices.IEmailSender;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddScoped<IEmailSender, EmailService>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

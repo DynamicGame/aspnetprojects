@@ -32,7 +32,7 @@ namespace MyWebSite.Services.EmailServices
                 "https://sendlib.samueltuoyo.com/api/send");
 
             request.Headers.Authorization = new AuthenticationHeaderValue(
-                "Bearer", "sl_1c54e38c_9ebbac2ff823262acf0da4153fcc0a076f25d333bf1d5de82381310c"
+                "Bearer", Resou
 
                     ?? throw new InvalidOperationException("Sendlib API key is missing."));
 
